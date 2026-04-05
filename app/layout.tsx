@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Home, FolderCanvas, Settings, Users } from "lucide-react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +28,30 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      
+      <body className="flex">
+      {/* SideBar */}
+        <aside className="w-64 h-screen bg-white text-gray-700 p-6 sticky top-0 flex flex-col">
+          <h1 className="text-xl font-bold text-black">Management System</h1> <hr className="my-8 w-50 border-gray-200"/>
+
+          <nav className="flex flex-col gap-4 flex-1">
+            <a href="/h" className="flex items-center gap-3 p-2 hover:bg-slate-100 rounded-md transition text-xl">
+              <Home size={20} /> Dashboard
+            </a>
+
+            <a href="/h" className="flex items-center gap-3 p-2 hover:bg-slate-100 rounded-md transition text-xl">
+              <Users size={20} /> Users
+            </a>
+
+            <a href="/h" className="flex items-center gap-3 p-2 hover:bg-slate-100 rounded-md transition text-xl">
+              <Settings size={20} /> Settings
+            </a>
+          </nav>
+        </aside>
+    
+      {/* Main Area */}
+        <main className="min-h-full flex flex-col">{children}</main>
+      </body>
     </html>
   );
 }
